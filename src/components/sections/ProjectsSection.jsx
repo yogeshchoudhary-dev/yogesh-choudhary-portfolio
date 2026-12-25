@@ -1,68 +1,192 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
-import { SectionHeading } from '../ui/SectionHeading';
-import { ProjectCard } from '../projects/ProjectCard';
-import { projectCategories, projects } from '../../data/projects';
+import { useState } from "react";
+import ProjectCard from "../projects/ProjectCard";
+import projects, {
+  projectCategories,
+} from "../../data/projects";
 
-export function ProjectsSection({ showAllLink = true }) {
-  const [selectedCategory, setSelectedCategory] = useState('All');
+export function ProjectsSection() {
+  const [activeCategory, setActiveCategory] =
+    useState("All Projects");
 
   const filteredProjects =
-    selectedCategory === 'All'
+    activeCategory === "All Projects"
       ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+      : projects.filter(
+          (project) => project.category === activeCategory
+        );
 
   return (
     <section
-      id="featured-projects"
-      className="relative py-24 sm:py-32 border-t border-[var(--border-subtle)]"
+      id="projects"
+      style={{
+        background: "#09090f",
+        padding: "100px 24px",
+        color: "white",
+        fontFamily: "inherit",
+      }}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
-          <SectionHeading
-            index="03"
-            eyebrow="Selected Work"
-            title="Featured Projects & Digital Products."
-            subtitle="Real-world websites, e-commerce platforms, and full-stack applications crafted for businesses and entrepreneurs."
-          />
+      <div
+        style={{
+          maxWidth: "1200px",
+          margin: "0 auto",
+        }}
+      >
+        {/* HEADING */}
+        <div
+          style={{
+            textAlign: "center",
+            marginBottom: "45px",
+          }}
+        >
+          <span
+            style={{
+              color: "#c084fc",
+              background: "#9333ea20",
+              border: "1px solid #9333ea60",
+              borderRadius: "30px",
+              padding: "10px 20px",
+              fontSize: "12px",
+              letterSpacing: "3px",
+            }}
+          >
+            MY PORTFOLIO
+          </span>
 
-          {showAllLink && (
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-colors self-start lg:self-end"
-            >
-              <span>All Projects Archive</span>
-              <ArrowUpRight className="h-4 w-4 text-[var(--accent-bright)]" />
-            </Link>
-          )}
+          <h2
+            style={{
+              fontSize: "clamp(36px, 6vw, 72px)",
+              fontWeight: "800",
+              margin: "28px 0 15px",
+              lineHeight: "1.1",
+            }}
+          >
+            Projects I've{" "}
+            <span style={{ color: "#a855f7" }}>
+              Built.
+            </span>
+          </h2>
+
+          <p
+            style={{
+              color: "#aaa",
+              maxWidth: "600px",
+              margin: "0 auto",
+              lineHeight: "1.7",
+            }}
+          >
+            A collection of real-world websites, mobile
+            applications and digital experiences built with
+            modern technologies.
+          </p>
+
+          <p
+            style={{
+              color: "#777",
+              marginTop: "20px",
+              fontSize: "14px",
+            }}
+          >
+            {projects.length} Projects & Counting
+          </p>
         </div>
 
-        {/* Category Filter */}
-        <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter projects by category">
+        {/* FILTERS */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            gap: "12px",
+            marginBottom: "45px",
+          }}
+        >
           {projectCategories.map((category) => (
             <button
               key={category}
               type="button"
-              onClick={() => setSelectedCategory(category)}
-              className={`rounded-full px-4 py-2 text-xs font-medium transition-all ${
-                selectedCategory === category
-                  ? 'bg-[var(--accent-primary)] text-white'
-                  : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
+              onClick={() => setActiveCategory(category)}
+              style={{
+                border:
+                  activeCategory === category
+                    ? "1px solid #9333ea"
+                    : "1px solid #333",
+                background:
+                  activeCategory === category
+                    ? "#9333ea"
+                    : "transparent",
+                color: "white",
+                padding: "12px 20px",
+                borderRadius: "30px",
+                cursor: "pointer",
+                fontSize: "14px",
+              }}
             >
               {category}
             </button>
           ))}
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
+        {/* PROJECT GRID */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns:
+              "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+            gap: "24px",
+          }}
+        >
+          {filteredProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+            />
           ))}
+        </div>
+
+        {filteredProjects.length === 0 && (
+          <p style={{ textAlign: "center", color: "#888" }}>
+            No projects found.
+          </p>
+        )}
+
+        {/* CONTACT */}
+        <div
+          style={{
+            marginTop: "70px",
+            padding: "50px 20px",
+            textAlign: "center",
+            border: "1px solid #9333ea40",
+            borderRadius: "24px",
+            background:
+              "linear-gradient(135deg, #9333ea15, #11111a)",
+          }}
+        >
+          <h3 style={{ fontSize: "30px", margin: "0 0 12px" }}>
+            Have a project in mind?
+          </h3>
+
+          <p style={{ color: "#aaa", marginBottom: "28px" }}>
+            Let's build something meaningful together.
+          </p>
+
+          <a
+            href="#contact"
+            style={{
+              display: "inline-block",
+              background: "#9333ea",
+              color: "white",
+              padding: "14px 28px",
+              borderRadius: "12px",
+              textDecoration: "none",
+              fontWeight: "600",
+            }}
+          >
+            Let's Work Together ↗
+          </a>
         </div>
       </div>
     </section>
   );
 }
+
+export default ProjectsSection;

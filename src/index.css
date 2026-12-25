@@ -1,7 +1,8 @@
 @import 'tailwindcss';
-@custom-variant dark (&:where(.dark, .dark *));
 @import './styles/tokens.css';
 @import './styles/utilities.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   html {
@@ -16,13 +17,19 @@
 
   body {
     margin: 0;
+    width: 100%;
     min-height: 100vh;
+    overflow-x: hidden;
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    overflow-x: hidden;
     transition:
       background-color 0.35s var(--ease-smooth),
       color 0.35s var(--ease-smooth);
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
   }
 
   ::selection {
@@ -34,4 +41,61 @@
     outline: 2px solid var(--accent-bright);
     outline-offset: 3px;
   }
+
+  section[id] {
+    scroll-margin-top: 110px;
+  }
+}
+
+/* ========================================
+   HERO HEADING — COMPACT FONT WIDTH
+======================================== */
+
+#home h1,
+#hero h1 {
+  transform: scaleX(0.75);
+  transform-origin: left center;
+  letter-spacing: -0.04em;
+}
+
+@media (max-width: 768px) {
+  #home h1,
+  #hero h1 {
+    transform: scaleX(0.85);
+  }
+}
+
+/* ========================================
+   REMOVE CUSTOM CURSOR
+======================================== */
+
+.portfolio-cursor-dot,
+.portfolio-cursor-ring,
+.custom-cursor,
+.cursor-dot,
+.cursor-ring,
+.cursor-follower,
+.cursor-outline {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Restore normal mouse cursor */
+
+html,
+body,
+* {
+  cursor: auto !important;
+}
+
+a,
+button,
+[role="button"] {
+  cursor: pointer !important;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: text !important;
 }
